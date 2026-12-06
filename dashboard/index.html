@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Launch Radar — radar-4</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<noscript>This radar needs JavaScript to read the locally generated data.js. No network is used. Run main.ts, then open output/dashboard/index.html.</noscript>
+<header><div class="brand"><span class="mark">◉</span> LAUNCH RADAR <span class="version">radar-4</span></div><div class="stamp">FROZEN SNAPSHOT · 2026-11-14<br>Source: DefiLlama protocol index</div></header>
+<main>
+  <section class="lede"><div><p class="eyebrow">PRE-TOKEN RESEARCH / NOT A PRICE TARGET</p><h1>Start with evidence. Decide what to farm.</h1><p id="answer"></p><p class="muted">Implied value is this entry's own claim, not a price or a launch prediction. “Records no token” describes the snapshot, not proof.</p></div><div class="coverage"><div><b>40/40</b><span>watchlist covered</span></div><div><b>178</b><span>ranked candidates</span></div><div><b>19</b><span>above-floor exclusions documented</span></div><div><b>24</b><span>live-token evidence rows</span></div></div></section>
+  <section class="model panel" aria-labelledby="model-title"><div class="section-title"><h2 id="model-title">01 / The model, in the open</h2><span>TVL → sector-calibrated implied value</span></div><div id="model-summary"></div><details id="calibration"><summary>Inspect all 53 category multiples, sector priors &amp; actual constants</summary><div id="model-tables"></div></details></section>
+  <section class="radar panel" aria-labelledby="board-title"><div class="section-title"><h2 id="board-title">02 / Candidate radar</h2><span id="count" aria-live="polite"></span></div>
+    <div class="tabs" role="group" aria-label="Token status"><button id="pre" type="button">Pre-token</button><button id="live" type="button">Live token · 24</button><span>Global ranks stay fixed when filtered</span></div>
+    <div class="controls"><label class="search">Search<input id="search" type="search" placeholder="Name, slug, category or chain"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Chain<select id="chain"><option value="">All chains</option></select></label><label>Sort by<select id="sort"><option value="value">Implied value / market cap</option><option value="tvl">TVL</option><option value="growth">7d growth</option><option value="age">Age</option><option value="name">Name</option></select></label></div>
+    <div class="toggles"><label><input type="checkbox" id="watch"> Watchlist only</label><label><input type="checkbox" id="excluded"> Show excluded candidates</label><button type="button" id="reset">Reset filters</button></div>
+    <div class="table-wrap"><table class="board"><thead id="columns"></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No matching protocols. Reset filters to return to the full board.</p>
+  </section>
+  <section id="exclusions" class="panel" hidden><div class="section-title"><h2>03 / Excluded, not hidden</h2><span>Same formula · 197-row internal scenario</span></div><p>The primary board follows the house watchlist above $50M. These 19 are absent from that list; parentProtocol is not supplied, so parent-child status is inferred, not verified. Both scenarios cover 40/40 watchlist protocols. The bounty permits extras; exclusion is this entry's conservative choice, not a gate requirement.</p><div id="scenario-stats"></div><div class="table-wrap"><table><thead><tr><th>Protocol / reason</th><th>Category</th><th>TVL</th><th>Would-be rank</th><th>Would-be implied</th></tr></thead><tbody id="excluded-rows"></tbody></table></div><details><summary>71 bridge / staking / CEX exclusions + 2 versioned names</summary><div id="other-exclusions"></div></details></section>
+  <footer class="panel"><h2>Method &amp; caveats</h2><div id="method-notes"></div><p id="disclaimer" class="disclaimer"></p><p>Frozen snapshot: no live feed, no network, no verified points programmes. Survivorship: the $5M snapshot floor omits smaller and failed protocols, and traded-token comparables are survivors. Read the complete methodology in <a href="METHOD.md">METHOD.md</a>.</p></footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-title"><div class="drawer-top"><span>PROTOCOL RESEARCH DOSSIER</span><button id="close" type="button" aria-label="Close detail">Close ×</button></div><div id="detail-body"></div></dialog>
+</body>
+</html>
